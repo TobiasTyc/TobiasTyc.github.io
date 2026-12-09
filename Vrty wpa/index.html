@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b3a6b">
+  <meta name="color-scheme" content="light">
+  <title>Vrtný protokol</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <button class="ico" id="btnZpet" aria-label="Zpět" hidden>‹</button>
+  <div class="top-txt">
+    <div class="top-title" id="nadpis">Vrtný protokol</div>
+    <div class="top-sub" id="podnadpis"></div>
+  </div>
+  <span class="badge" id="online"></span>
+</header>
+
+<main>
+  <!-- 0 · START -->
+  <section data-screen="start">
+    <div class="card" id="profilKarta">
+      <label>Vrtmistr (vaše jméno)<input id="profilJmeno" autocomplete="name" placeholder="Jan Vrtal"></label>
+      <div class="grid2">
+        <label>Výchozí stroj<input id="profilStroj" placeholder="GTV 50"></label>
+        <label>Výchozí vozidlo<input id="profilVozidlo" placeholder="Tatra 815 1B2 3456"></label>
+      </div>
+      <label>E-mail kanceláře (kam protokoly posílat)<input id="profilEmail" type="email" inputmode="email" placeholder="vrty@geostar.cz"></label>
+    </div>
+    <button class="btn primary big" id="btnNovy">+ Nový protokol k akci</button>
+    <div class="upozorneni" id="neodeslane" hidden></div>
+    <h2>Protokoly v telefonu</h2>
+    <div id="seznam" class="seznam"></div>
+    <p class="muted small">Protokoly jsou uložené jen v tomto telefonu, dokud je neodešlete.
+      <button class="link" id="btnZaloha">Stáhnout zálohu všech protokolů</button></p>
+  </section>
+
+  <!-- 1 · HLAVIČKA -->
+  <section data-screen="hlavicka" hidden>
+    <label>Ident. č. zakázky *<input data-k="hlavicka.zakazka" placeholder="26-0815"></label>
+    <label>Název akce<input data-k="hlavicka.nazevAkce" placeholder="IGP – rekonstrukce ul. Polní"></label>
+    <label>Objednatel *<input data-k="hlavicka.objednatel" placeholder="Obec Ukázkov"></label>
+    <label>Adresa objednatele<input data-k="hlavicka.objednatelAdresa" placeholder="Náměstí 1, 600 00 Ukázkov"></label>
+    <div class="grid2">
+      <label>Datum *<input type="date" data-k="hlavicka.datum"></label>
+      <label>Ozn. sondy *<input data-k="hlavicka.sonda" placeholder="J-1"></label>
+    </div>
+    <label>Počasí<input data-k="hlavicka.pocasi" list="pocasiList" placeholder="zataženo, 3 °C"></label>
+    <datalist id="pocasiList"><option value="jasno"><option value="polojasno"><option value="zataženo"><option value="déšť"><option value="sníh"><option value="mlha"></datalist>
+    <label>Vrtmistr *<input data-k="hlavicka.vrtmistr"></label>
+    <label>IG (jméno, firma)<input data-k="hlavicka.ig" placeholder="Ing. Petra Geologická, GEOSTAR"></label>
+    <label>Typ stroje<input data-k="hlavicka.typStroje"></label>
+  </section>
+
+  <!-- 2 · PŘEDÁNÍ STAVENIŠTĚ -->
+  <section data-screen="staveniste" hidden>
+    <p class="prohlaseni">Předávající prohlašuje, že seznámil přebírajícího s polohou a rozsahem staveniště. Dále prohlašuje, že místa určená a vyznačená předávajícím pro provádění vrtných, případně penetračních prací nejsou v kolizi s existujícími podzemními inženýrskými sítěmi, a to minimálně do hloubky dosahu prací určené předávajícím v tom kterém místě.</p>
+    <label>Poznámka (1. řádek)<input data-k="predaniStaveniste.poznamka1" maxlength="110"></label>
+    <label>Poznámka (2. řádek)<input data-k="predaniStaveniste.poznamka2" maxlength="110"></label>
+    <div class="grid2">
+      <label>V (místo)<input data-k="predaniStaveniste.misto" placeholder="Ukázkově"></label>
+      <label>Dne<input type="date" data-k="predaniStaveniste.datum"></label>
+    </div>
+    <div class="card">
+      <label>Jméno předávajícího (objednatel)<input data-k="predaniStaveniste.predavajiciJmeno"></label>
+      <div class="podpis" data-podpis="predaniStaveniste.predavajiciPodpis" data-popis="Podpis předávajícího"></div>
+    </div>
+    <div class="card">
+      <label>Jméno přebírajícího (za GEOSTAR)<input data-k="predaniStaveniste.prebirajiciJmeno"></label>
+      <div class="podpis" data-podpis="predaniStaveniste.prebirajiciPodpis" data-popis="Podpis přebírajícího"></div>
+    </div>
+  </section>
+
+  <!-- 3 · CHARAKTERISTIKA -->
+  <section data-screen="charakteristika" hidden>
+    <div class="card">
+      <div class="grid2"><label>Druh vrtání<input data-k="charakteristika.druhVrtani.0.druh" list="druhList" placeholder="jádrové"></label>
+        <label>Délka, Ø<input data-k="charakteristika.druhVrtani.0.delka" placeholder="0–6,0 m, Ø 156"></label></div>
+      <div class="grid2"><label>Druh vrtání 2<input data-k="charakteristika.druhVrtani.1.druh" list="druhList"></label>
+        <label>Délka, Ø<input data-k="charakteristika.druhVrtani.1.delka"></label></div>
+      <div class="grid2"><label>Druh vrtání 3<input data-k="charakteristika.druhVrtani.2.druh" list="druhList"></label>
+        <label>Délka, Ø<input data-k="charakteristika.druhVrtani.2.delka"></label></div>
+      <datalist id="druhList"><option value="jádrové"><option value="plnoprofilové"><option value="šnekové"><option value="rotačně příklepové"></datalist>
+    </div>
+    <label>Pažení (délka, Ø)<input data-k="charakteristika.pazeni.0" placeholder="0–3,0 m, Ø 168 mm"></label>
+    <label>Pažení 2 (délka, Ø)<input data-k="charakteristika.pazeni.1"></label>
+    <label>Výstroj (délka, Ø, typ – obsyp)<input data-k="charakteristika.vystroj"></label>
+    <label>Odběr vzorků (druh, počet, hloubka)<textarea rows="2" data-k="charakteristika.odberVzorku"></textarea></label>
+    <div class="grid3">
+      <label>Celková délka<input data-k="charakteristika.celkovaDelka" placeholder="6,0 m"></label>
+      <label>NHPV<input data-k="charakteristika.nhpv" placeholder="3,2 m"></label>
+      <label>UHPV<input data-k="charakteristika.uhpv" placeholder="2,9 m"></label>
+    </div>
+  </section>
+
+  <!-- 4 · PRACOVNÍCI -->
+  <section data-screen="pracovnici" hidden>
+    <p class="muted small">Počet odpracovaných hodin. Max. 6 pracovníků.</p>
+    <div id="pracovnici"></div>
+    <button class="btn" id="btnPridatPrac">+ Přidat pracovníka</button>
+    <p class="soucet" id="soucetHodin"></p>
+  </section>
+
+  <!-- 5 · DOPRAVA, MATERIÁL, UDÁLOSTI -->
+  <section data-screen="doprava" hidden>
+    <h2>Přeprava na trase</h2>
+    <div id="doprava"></div>
+    <button class="btn" id="btnPridatJizdu">+ Přidat jízdu</button>
+    <label>Spotřeba materiálu<textarea rows="3" data-k="material"></textarea></label>
+    <label>Skutečnosti během prací (úrazy, havárie, škody…)<textarea rows="3" data-k="udalosti"></textarea></label>
+  </section>
+
+  <!-- 6 · PŘEDÁNÍ DÍLA -->
+  <section data-screen="predani" hidden>
+    <label class="prepinac"><input type="checkbox" data-k="predaniDila.bezVyhrad"> <span>Objednatel přebírá vrtné dílo <b>bez výhrad</b></span></label>
+    <label id="vyhradyBox">Výhrady<textarea rows="3" data-k="predaniDila.textVyhrad"></textarea></label>
+    <div class="card">
+      <label>Jméno přebírajícího (objednatel)<input data-k="predaniDila.prebirajiciJmeno"></label>
+      <div class="podpis" data-podpis="predaniDila.prebirajiciPodpis" data-popis="Podpis přebírajícího"></div>
+    </div>
+    <div class="card">
+      <div class="podpis" data-podpis="predaniDila.vrtmistrPodpis" data-popis="Podpis vrtmistra *"></div>
+    </div>
+  </section>
+
+  <!-- 7 · ODESLÁNÍ -->
+  <section data-screen="odeslat" hidden>
+    <div class="card" id="souhrn"></div>
+    <div id="chybi"></div>
+    <button class="btn primary big" id="btnVytvorit">Vytvořit protokol a odeslat</button>
+    <div id="poOdeslani" hidden>
+      <p class="ok">Soubor <b id="nazevSouboru"></b> je připravený.</p>
+      <p class="muted small" id="navodOdeslani"></p>
+      <button class="btn" id="btnStahnout">Stáhnout soubor znovu</button>
+      <a class="btn" id="btnEmail" href="#">Otevřít e-mail do kanceláře</a>
+      <button class="btn primary" id="btnOznacitOdeslano">Označit jako odeslané</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom" id="nav" hidden>
+  <button class="btn" id="btnPredchozi">‹ Zpět</button>
+  <span class="krok" id="krok"></span>
+  <button class="btn primary" id="btnDalsi">Další ›</button>
+</nav>
+
+<script src="xlsx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
