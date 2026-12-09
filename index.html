@@ -26,12 +26,12 @@
   <!-- 0 · START -->
   <section data-screen="start">
     <div class="card" id="profilKarta">
-      <label>Vrtmistr (vaše jméno)<input id="profilJmeno" autocomplete="name" placeholder="Jan Vrtal"></label>
+      <label>Vrtmistr (vaše jméno)<input id="profilJmeno" autocomplete="name" placeholder="Petr Kubeš"></label>
       <div class="grid2">
-        <label>Výchozí stroj<input id="profilStroj" placeholder="GTV 50"></label>
-        <label>Výchozí vozidlo<input id="profilVozidlo" placeholder="Tatra 815 1B2 3456"></label>
+        <label>Výchozí stroj<input id="profilStroj" placeholder="Tatra HVS 482T"></label>
+        <label>Výchozí vozidlo<input id="profilVozidlo" placeholder="Tatra 7T6 3306"></label>
       </div>
-      <label>E-mail kanceláře (kam protokoly posílat)<input id="profilEmail" type="email" inputmode="email" placeholder="vrty@geostar.cz"></label>
+      <label>E-mail kanceláře (kam protokoly posílat)<input id="profilEmail" type="email" inputmode="email" placeholder="Ivo.Drobilic@geostar.cz"></label>
     </div>
     <button class="btn primary big" id="btnNovy">+ Nový protokol k akci</button>
     <div class="upozorneni" id="neodeslane" hidden></div>
@@ -43,28 +43,28 @@
 
   <!-- 1 · HLAVIČKA -->
   <section data-screen="hlavicka" hidden>
-    <label>Ident. č. zakázky *<input data-k="hlavicka.zakazka" placeholder="26-0815"></label>
-    <label>Název akce<input data-k="hlavicka.nazevAkce" placeholder="IGP – rekonstrukce ul. Polní"></label>
-    <label>Objednatel *<input data-k="hlavicka.objednatel" placeholder="Obec Ukázkov"></label>
-    <label>Adresa objednatele<input data-k="hlavicka.objednatelAdresa" placeholder="Náměstí 1, 600 00 Ukázkov"></label>
+    <label>Ident. č. zakázky *<input data-k="hlavicka.zakazka" placeholder="26-0001"></label>
+    <label>Název akce<input data-k="hlavicka.nazevAkce" placeholder="Bořitov - Svitávka"></label>
+    <label>Objednatel *<input data-k="hlavicka.objednatel" placeholder="Bořitov"></label>
+    <label>Adresa objednatele<input data-k="hlavicka.objednatelAdresa" placeholder="GeoStar"></label>
     <div class="grid2">
       <label>Datum *<input type="date" data-k="hlavicka.datum"></label>
-      <label>Ozn. sondy *<input data-k="hlavicka.sonda" placeholder="J-1"></label>
+      <label>Ozn. sondy *<input data-k="hlavicka.sonda" placeholder="JV-1"></label>
     </div>
-    <label>Počasí<input data-k="hlavicka.pocasi" list="pocasiList" placeholder="zataženo, 3 °C"></label>
+    <label>Počasí<input data-k="hlavicka.pocasi" list="pocasiList" placeholder="Sněží, -1 °C"></label>
     <datalist id="pocasiList"><option value="jasno"><option value="polojasno"><option value="zataženo"><option value="déšť"><option value="sníh"><option value="mlha"></datalist>
     <label>Vrtmistr *<input data-k="hlavicka.vrtmistr"></label>
-    <label>IG (jméno, firma)<input data-k="hlavicka.ig" placeholder="Ing. Petra Geologická, GEOSTAR"></label>
+    <label>IG (jméno, firma)<input data-k="hlavicka.ig" placeholder="Mgr. Tomáš Hýbl, GEOSTAR"></label>
     <label>Typ stroje<input data-k="hlavicka.typStroje"></label>
   </section>
 
   <!-- 2 · PŘEDÁNÍ STAVENIŠTĚ -->
   <section data-screen="staveniste" hidden>
     <p class="prohlaseni">Předávající prohlašuje, že seznámil přebírajícího s polohou a rozsahem staveniště. Dále prohlašuje, že místa určená a vyznačená předávajícím pro provádění vrtných, případně penetračních prací nejsou v kolizi s existujícími podzemními inženýrskými sítěmi, a to minimálně do hloubky dosahu prací určené předávajícím v tom kterém místě.</p>
-    <label>Poznámka (1. řádek)<input data-k="predaniStaveniste.poznamka1" maxlength="110"></label>
-    <label>Poznámka (2. řádek)<input data-k="predaniStaveniste.poznamka2" maxlength="110"></label>
+    <label>Poznámka (1. řádek)<input data-k="predaniStaveniste.poznamka1" maxlength="200"></label>
+    <label>Poznámka (2. řádek)<input data-k="predaniStaveniste.poznamka2" maxlength="200"></label>
     <div class="grid2">
-      <label>V (místo)<input data-k="predaniStaveniste.misto" placeholder="Ukázkově"></label>
+      <label>V (místo)<input data-k="predaniStaveniste.misto" placeholder="Bořitově"></label>
       <label>Dne<input type="date" data-k="predaniStaveniste.datum"></label>
     </div>
     <div class="card">
@@ -80,15 +80,15 @@
   <!-- 3 · CHARAKTERISTIKA -->
   <section data-screen="charakteristika" hidden>
     <div class="card">
-      <div class="grid2"><label>Druh vrtání<input data-k="charakteristika.druhVrtani.0.druh" list="druhList" placeholder="jádrové"></label>
-        <label>Délka, Ø<input data-k="charakteristika.druhVrtani.0.delka" placeholder="0–6,0 m, Ø 156"></label></div>
+      <div class="grid2"><label>Druh vrtání<input data-k="charakteristika.druhVrtani.0.druh" list="druhList" placeholder="jádrové vrtání tvrdokovem"></label>
+        <label>Délka, Ø<input data-k="charakteristika.druhVrtani.0.delka" placeholder="0–6,0 m, Ø 175"></label></div>
       <div class="grid2"><label>Druh vrtání 2<input data-k="charakteristika.druhVrtani.1.druh" list="druhList"></label>
         <label>Délka, Ø<input data-k="charakteristika.druhVrtani.1.delka"></label></div>
       <div class="grid2"><label>Druh vrtání 3<input data-k="charakteristika.druhVrtani.2.druh" list="druhList"></label>
         <label>Délka, Ø<input data-k="charakteristika.druhVrtani.2.delka"></label></div>
-      <datalist id="druhList"><option value="jádrové"><option value="plnoprofilové"><option value="šnekové"><option value="rotačně příklepové"></datalist>
+      <datalist id="druhList"><option value="jádrové vrtání tvrdokovem"><option value="DIA vrtání"><option value="spirálové vrtání"></datalist>
     </div>
-    <label>Pažení (délka, Ø)<input data-k="charakteristika.pazeni.0" placeholder="0–3,0 m, Ø 168 mm"></label>
+    <label>Pažení (délka, Ø)<input data-k="charakteristika.pazeni.0" placeholder="0–3,0 m, Ø 175 mm"></label>
     <label>Pažení 2 (délka, Ø)<input data-k="charakteristika.pazeni.1"></label>
     <label>Výstroj (délka, Ø, typ – obsyp)<input data-k="charakteristika.vystroj"></label>
     <label>Odběr vzorků (druh, počet, hloubka)<textarea rows="2" data-k="charakteristika.odberVzorku"></textarea></label>
